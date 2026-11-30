@@ -7,7 +7,6 @@ import {
   Beer,
   Trophy,
   Plus,
-  Trash2,
   Unlock,
   MessageCircle,
   ArrowLeft,
@@ -39,14 +38,14 @@ export default function PanelAdminCanchas() {
 
   const [complejo, setComplejo] = useState('Complejo Deportivo Oberá');
   const [tab, setTab] = useState<'agenda' | 'clientes' | 'cantina'>('agenda');
-  const [fechaActiva, setFechaActiva] = useState<string>(getFechaISO(0));
+  const [fechaActiva, setFechaActiva] = useState<string>('');
+  const [hoyISO, setHoyISO] = useState<string>('');
+  const [mananaISO, setMananaISO] = useState<string>('');
   const [reservas, setReservas] = useState<ReservaCancha[]>([]);
   const [clientes, setClientes] = useState<ClienteCapitan[]>([]);
 
-  // Modal de detalle / cantina de un turno existente
   const [turnoSeleccionado, setTurnoSeleccionado] = useState<ReservaCancha | null>(null);
 
-  // Modal de carga manual rápida (con opción Turno Fijo Semanal)
   const [modalNuevoAbierto, setModalNuevoAbierto] = useState(false);
   const [nuevoCanchaId, setNuevoCanchaId] = useState(canchas[0].id);
   const [nuevoHora, setNuevoHora] = useState('20:00');
@@ -58,6 +57,11 @@ export default function PanelAdminCanchas() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setComplejo(getNombreComplejo(params.get('complejo')));
+    const hoy = getFechaISO(0);
+    const manana = getFechaISO(1);
+    setHoyISO(hoy);
+    setMananaISO(manana);
+    setFechaActiva(hoy);
     setReservas(loadReservas());
     setClientes(loadClientes());
   }, []);
@@ -66,7 +70,6 @@ export default function PanelAdminCanchas() {
     (r) => r.fecha === fechaActiva && r.estado !== 'liberada'
   );
 
-  // Métricas rápidas del día
   const ingresosCanchaDia = reservasDelDia.reduce((acc, r) => acc + r.precioCancha, 0);
   const ingresosCantinaDia = reservasDelDia.reduce(
     (acc, r) =>
@@ -75,7 +78,6 @@ export default function PanelAdminCanchas() {
   );
   const senasCobradasDia = reservasDelDia.reduce((acc, r) => acc + r.senaAbonada, 0);
 
-  // Agregar bebida/item de cantina al turno abierto
   const handleAgregarConsumo = (itemId: string) => {
     if (!turnoSeleccionado) return;
     const item = catalogoCantina.find((i) => i.id === itemId);
@@ -106,7 +108,6 @@ export default function PanelAdminCanchas() {
     saveReservas(actualizadas);
   };
 
-  // Liberar turno puntual (vuelve a aparecer libre en el turnero público al instante)
   const handleLiberarTurno = (reservaId: string) => {
     const actualizadas = reservas.map((r) =>
       r.id === reservaId ? { ...r, estado: 'liberada' as const } : r
@@ -116,10 +117,9 @@ export default function PanelAdminCanchas() {
     setTurnoSeleccionado(null);
   };
 
-  // Crear turno manual (puntual o fijo recurrente por X semanas)
   const handleCrearTurnoManual = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!nuevoCliente.trim()) return;
+    if (!nuevoCliente.trim() || !fechaActiva) return;
 
     const cancha = canchas.find((c) => c.id === nuevoCanchaId) || canchas[0];
     const precio = calcularTarifaCancha(cancha, nuevoHora);
@@ -158,7 +158,6 @@ export default function PanelAdminCanchas() {
     setEsTurnoFijo(false);
   };
 
-  // Canjear puntos de cliente (ej. -100 puntos por premio)
   const handleCanjearPuntos = (clienteId: string) => {
     const actualizados = clientes.map((c) =>
       c.id === clienteId && c.puntos >= 100
@@ -171,7 +170,6 @@ export default function PanelAdminCanchas() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 pb-20">
-      {/* Header */}
       <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -214,7 +212,6 @@ export default function PanelAdminCanchas() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 pt-6 space-y-6">
-        {/* KPIs del Día */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
             <span className="text-xs text-slate-400 font-medium">Turnos Activos Hoy</span>
@@ -248,7 +245,6 @@ export default function PanelAdminCanchas() {
           </div>
         </div>
 
-        {/* Navegación por pestañas */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
           <div className="flex items-center gap-2">
             <button
@@ -295,9 +291,9 @@ export default function PanelAdminCanchas() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setFechaActiva(getFechaISO(0))}
+                onClick={() => setFechaActiva(hoyISO)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
-                  fechaActiva === getFechaISO(0)
+                  fechaActiva === hoyISO
                     ? 'bg-slate-700 text-white'
                     : 'bg-slate-900 text-slate-400'
                 }`}
@@ -306,9 +302,9 @@ export default function PanelAdminCanchas() {
               </button>
               <button
                 type="button"
-                onClick={() => setFechaActiva(getFechaISO(1))}
+                onClick={() => setFechaActiva(mananaISO)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
-                  fechaActiva === getFechaISO(1)
+                  fechaActiva === mananaISO
                     ? 'bg-slate-700 text-white'
                     : 'bg-slate-900 text-slate-400'
                 }`}
@@ -325,7 +321,6 @@ export default function PanelAdminCanchas() {
           )}
         </div>
 
-        {/* TAB 1: GRILLA DE CANCHAS */}
         {tab === 'agenda' && (
           <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60">
             <table className="w-full text-left border-collapse min-w-[720px]">
@@ -432,7 +427,6 @@ export default function PanelAdminCanchas() {
           </div>
         )}
 
-        {/* TAB 2: CLIENTES Y CLUB DE PUNTOS */}
         {tab === 'clientes' && (
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 overflow-hidden">
             <div className="p-4 border-b border-slate-800 flex items-center justify-between">
@@ -499,7 +493,6 @@ export default function PanelAdminCanchas() {
           </div>
         )}
 
-        {/* TAB 3: CATÁLOGO DE CANTINA */}
         {tab === 'cantina' && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {catalogoCantina.map((item) => (
@@ -522,7 +515,6 @@ export default function PanelAdminCanchas() {
         )}
       </main>
 
-      {/* MODAL DETALLE DE TURNO + CANTINA + LIBERAR FECHA */}
       {turnoSeleccionado && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
@@ -548,7 +540,6 @@ export default function PanelAdminCanchas() {
               </button>
             </div>
 
-            {/* Sumar bebidas / cantina rápida */}
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                 <Beer className="w-4 h-4" />
@@ -569,7 +560,6 @@ export default function PanelAdminCanchas() {
               </div>
             </div>
 
-            {/* Resumen de cuenta del turno */}
             <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
               <div className="flex justify-between text-slate-300">
                 <span>Alquiler Cancha</span>
@@ -616,7 +606,6 @@ export default function PanelAdminCanchas() {
               </div>
             </div>
 
-            {/* Acciones */}
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <a
                 href={`https://wa.me/${limpiarWhatsapp(
@@ -646,7 +635,6 @@ export default function PanelAdminCanchas() {
         </div>
       )}
 
-      {/* MODAL CARGA MANUAL / TURNO FIJO SEMANAL */}
       {modalNuevoAbierto && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <form
@@ -719,7 +707,6 @@ export default function PanelAdminCanchas() {
               />
             </div>
 
-            {/* Opción Turno Fijo Semanal */}
             <div className="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/30 space-y-2.5">
               <label className="flex items-center gap-2 text-xs font-bold text-sky-300 cursor-pointer">
                 <input

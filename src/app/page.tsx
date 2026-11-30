@@ -115,3 +115,62 @@ export default function HomeDemoCanchas() {
             </div>
 
             <Link
+              href={`/reservar/demo?complejo=${encodeURIComponent(complejo)}`}
+              className="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-4 px-6 rounded-2xl text-sm transition shadow-lg shadow-emerald-500/20"
+            >
+              <span>Abrir Turnero del Jugador</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Vista 2: Panel Administrativo */}
+          <div className="rounded-3xl p-7 bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 transition flex flex-col justify-between space-y-6">
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-400 flex items-center justify-center">
+                <LayoutDashboard className="w-6 h-6" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block">
+                Vista 2 · Para el Dueño / Encargado
+              </span>
+              <h2 className="text-2xl font-black text-white">Panel de Control y Cantina</h2>
+              <p className="text-sm text-slate-400 leading-relaxed">
+                Grilla diaria de canchas, carga rápida de turnos fijos semanales, liberación de fechas puntuales, control de bebidas de cantina por partido y club de puntos para clientes.
+              </p>
+            </div>
+
+            <Link
+              href={`/panel?complejo=${encodeURIComponent(complejo)}`}
+              className="w-full inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-4 px-6 rounded-2xl text-sm transition shadow-lg shadow-amber-400/20"
+            >
+              <span>Abrir Panel del Complejo</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Highlights */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+          {[
+            { icon: CreditCard, label: 'Señas con Mercado Pago', desc: 'Cero plantones en hora pico' },
+            { icon: CheckCircle2, label: 'Turnos Fijos Inteligentes', desc: 'Liberá fechas sueltas en 1 clic' },
+            { icon: Beer, label: 'Control de Cantina', desc: 'Bebidas sumadas a cada turno' },
+            { icon: Trophy, label: 'Club de Puntos', desc: 'Fidelización automática' },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="p-4 rounded-2xl bg-slate-900/50 border border-slate-800/80 space-y-1.5"
+            >
+              <item.icon className="w-5 h-5 text-emerald-400" />
+              <p className="font-bold text-xs text-white">{item.label}</p>
+              <p className="text-[11px] text-slate-400">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </main>
+
+      <footer className="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        Desarrollado por <strong className="text-slate-300">Kravn</strong> · Soluciones Digitales y Automatización
+      </footer>
+    </div>
+  );
+}

@@ -33,7 +33,10 @@ export default function TurneroPublicoPage() {
 
   const [complejo, setComplejo] = useState('Complejo Deportivo Oberá');
   const [canchaSeleccionada, setCanchaSeleccionada] = useState<Cancha>(canchas[0]);
-  const [fecha, setFecha] = useState<string>(getFechaISO(0));
+  const [fecha, setFecha] = useState<string>('');
+  const [fechasRapidas, setFechasRapidas] = useState<
+    { iso: string; etiqueta: string; sub: string }[]
+  >([]);
   const [horaSeleccionada, setHoraSeleccionada] = useState<string>('');
   const [nombreJugador, setNombreJugador] = useState('');
   const [telefonoJugador, setTelefonoJugador] = useState('');
@@ -56,10 +59,26 @@ export default function TurneroPublicoPage() {
       if (encontrada) setCanchaSeleccionada(encontrada);
     }
 
+    const hoy = getFechaISO(0);
+    setFecha(hoy);
+    setFechasRapidas(
+      [0, 1, 2, 3].map((offset) => {
+        const iso = getFechaISO(offset);
+        const d = new Date(`${iso}T12:00:00`);
+        const diaSemana = d.toLocaleDateString('es-AR', { weekday: 'short' });
+        const diaNum = d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' });
+        return {
+          iso,
+          etiqueta: offset === 0 ? 'Hoy' : offset === 1 ? 'Mañana' : diaSemana.toUpperCase(),
+          sub: diaNum,
+        };
+      })
+    );
+
     setReservas(loadReservas());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Verifica qué horarios están ocupados para la cancha y fecha elegida
   const horariosOcupados = reservas
     .filter(
       (r) =>
@@ -80,7 +99,6 @@ export default function TurneroPublicoPage() {
 
     setProcesandoPago(true);
 
-    // Simula breve latencia de confirmación / redirección Mercado Pago
     setTimeout(() => {
       const nuevaReserva: ReservaCancha = {
         id: `res-${Date.now()}`,
@@ -105,7 +123,6 @@ export default function TurneroPublicoPage() {
       setReservas(actualizadas);
       saveReservas(actualizadas);
 
-      // Actualiza o registra cliente en el Club de Puntos (+10 pts por partido)
       const clientes = loadClientes();
       const telLimpio = telefonoJugador.replace(/\D/g, '');
       const idx = clientes.findIndex((c) => c.telefono.replace(/\D/g, '') === telLimpio);
@@ -129,22 +146,8 @@ export default function TurneroPublicoPage() {
     }, 650);
   };
 
-  // Botones rápidos de fecha (Hoy, Mañana, Pasado, +3 días)
-  const fechasRapidas = [0, 1, 2, 3].map((offset) => {
-    const iso = getFechaISO(offset);
-    const d = new Date(`${iso}T12:00:00`);
-    const diaSemana = d.toLocaleDateString('es-AR', { weekday: 'short' });
-    const diaNum = d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' });
-    return {
-      iso,
-      etiqueta: offset === 0 ? 'Hoy' : offset === 1 ? 'Mañana' : diaSemana.toUpperCase(),
-      sub: diaNum,
-    };
-  });
-
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 pb-16">
-      {/* Topbar */}
       <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
         <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link
@@ -176,7 +179,6 @@ export default function TurneroPublicoPage() {
 
       <main className="max-w-3xl mx-auto px-4 pt-8">
         {reservaConfirmada ? (
-          /* PANTALLA DE ÉXITO + TICKET PNG */
           <div className="space-y-6 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
               <div>
@@ -218,9 +220,7 @@ export default function TurneroPublicoPage() {
             </div>
           </div>
         ) : (
-          /* FLUJO DE RESERVA EN 3 PASOS */
           <form onSubmit={handleConfirmarReserva} className="space-y-8">
-            {/* PASO 1: ELEGIR CANCHA */}
             <section className="space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-400">
@@ -268,7 +268,6 @@ export default function TurneroPublicoPage() {
               </div>
             </section>
 
-            {/* PASO 2: ELEGIR FECHA Y HORARIO */}
             <section className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-400">
@@ -280,7 +279,7 @@ export default function TurneroPublicoPage() {
                   <input
                     type="date"
                     value={fecha}
-                    min={getFechaISO(0)}
+                    min={fechasRapidas[0]?.iso || ''}
                     onChange={(e) => {
                       setFecha(e.target.value);
                       setHoraSeleccionada('');
@@ -290,7 +289,6 @@ export default function TurneroPublicoPage() {
                 </div>
               </div>
 
-              {/* Atajos de fecha */}
               <div className="grid grid-cols-4 gap-2">
                 {fechasRapidas.map((f) => (
                   <button
@@ -312,7 +310,6 @@ export default function TurneroPublicoPage() {
                 ))}
               </div>
 
-              {/* Grilla de horarios */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                 {horarios.map((h) => {
                   const ocupado = horariosOcupados.includes(h);
@@ -357,7 +354,6 @@ export default function TurneroPublicoPage() {
               </div>
             </section>
 
-            {/* PASO 3: DATOS DEL CAPITÁN Y SEÑA */}
             {horaSeleccionada && (
               <section className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-5 shadow-xl">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-400">
@@ -394,7 +390,6 @@ export default function TurneroPublicoPage() {
                   </div>
                 </div>
 
-                {/* Modalidad: Seña MP vs Reserva Libre */}
                 <div className="grid sm:grid-cols-2 gap-3 pt-1">
                   <button
                     type="button"
