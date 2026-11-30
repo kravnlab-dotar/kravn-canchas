@@ -223,7 +223,7 @@ export default function PanelAdminCanchas() {
             <p className="text-2xl font-black text-slate-900 mt-1">
               {reservasDelDia.length}{' '}
               <span className="text-xs font-normal text-slate-400">
-                / {canchas.length * horarios.length} bloques
+                / {canchas.length * 10} bloques
               </span>
             </p>
           </div>
@@ -330,7 +330,7 @@ export default function PanelAdminCanchas() {
         {/* TAB 1: GRILLA DE CANCHAS */}
         {tab === 'agenda' && (
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full text-left border-collapse min-w-[720px]">
+            <table className="w-full text-left border-collapse min-w-[780px]">
               <thead>
                 <tr className="border-b border-slate-200 bg-emerald-50/70">
                   <th className="p-3.5 text-xs font-extrabold text-emerald-950 w-24">Hora</th>
@@ -358,8 +358,20 @@ export default function PanelAdminCanchas() {
                       const reserva = reservasDelDia.find(
                         (r) => r.canchaId === cancha.id && r.hora === hora
                       );
+                      const horariosValidosCancha = getHorarios(cancha);
+                      const esHorarioValido = horariosValidosCancha.includes(hora);
 
                       if (!reserva) {
+                        if (!esHorarioValido) {
+                          return (
+                            <td key={cancha.id} className="p-2">
+                              <div className="w-full py-3 px-3 rounded-xl bg-slate-50 border border-slate-100 text-center text-[11px] text-slate-300 select-none">
+                                —
+                              </div>
+                            </td>
+                          );
+                        }
+
                         return (
                           <td key={cancha.id} className="p-2">
                             <button
@@ -553,11 +565,11 @@ export default function PanelAdminCanchas() {
             <div className="space-y-2">
               <label className="text-xs font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
                 <Beer className="w-4 h-4" />
-                <span>Cargar Bebidas / Cantina al Turno</span>
+                <span>Cargar Bebidas / Equipamiento al Turno</span>
               </label>
 
               <div className="flex flex-wrap gap-1.5">
-                {catalogoCantina.slice(0, 5).map((item) => (
+                {catalogoCantina.slice(0, 6).map((item) => (
                   <button
                     type="button"
                     key={item.id}
@@ -664,6 +676,39 @@ export default function PanelAdminCanchas() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Cancha</label>
+                <select
+                  value={nuevoCanchaId}
+                  onChange={(e) => {
+                    setNuevoCanchaId(e.target.value);
+                    setNuevoHora('20:00');
+                  }}
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900"
+                >
+                  {canchas.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nombre}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Horario</label>
+                <select
+                  value={nuevoHora}
+                  onChange={(e) => setNuevoHora(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900"
+                >
+                  {getHorarios(canchas.find((c) => c.id === nuevoCanchaId)).map((h) => (
+                    <option key={h} value={h}>
+                      {h} hs
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Capitán / Equipo *</label>
