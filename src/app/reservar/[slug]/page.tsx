@@ -29,9 +29,9 @@ import TicketCanchaCanvas from '@/components/TicketCanchaCanvas';
 
 export default function TurneroPublicoPage() {
   const canchas = getCanchas();
-  const horarios = getHorarios();
 
   const [complejo, setComplejo] = useState('Complejo Deportivo Oberá');
+  const [filtroDeporte, setFiltroDeporte] = useState<'Todos' | 'Fútbol' | 'Pádel'>('Todos');
   const [canchaSeleccionada, setCanchaSeleccionada] = useState<Cancha>(canchas[0]);
   const [fecha, setFecha] = useState<string>('');
   const [fechasRapidas, setFechasRapidas] = useState<
@@ -46,6 +46,12 @@ export default function TurneroPublicoPage() {
   const [reservaConfirmada, setReservaConfirmada] = useState<ReservaCancha | null>(null);
   const [procesandoPago, setProcesandoPago] = useState(false);
 
+  const horarios = getHorarios(canchaSeleccionada);
+
+  const canchasFiltradas = canchas.filter((c) =>
+    filtroDeporte === 'Todos' ? true : c.deporte === filtroDeporte
+  );
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const nombreParam = getNombreComplejo(params.get('complejo'));
@@ -56,7 +62,12 @@ export default function TurneroPublicoPage() {
       const encontrada = canchas.find((c) =>
         c.nombre.toLowerCase().includes(canchaParam.toLowerCase())
       );
-      if (encontrada) setCanchaSeleccionada(encontrada);
+      if (encontrada) {
+        setCanchaSeleccionada(encontrada);
+        if (encontrada.deporte === 'Pádel') {
+          setFiltroDeporte('Pádel');
+        }
+      }
     }
 
     const hoy = getFechaISO(0);
@@ -115,8 +126,8 @@ export default function TurneroPublicoPage() {
         consumos: [],
         notas:
           modalidadPago === 'sena'
-            ? 'Seña 30% abonada online vía Mercado Pago'
-            : 'Reserva web · Abona 100% en cancha',
+            ? `Turno ${canchaSeleccionada.duracionMinutos} min · Seña 30% Mercado Pago`
+            : `Turno ${canchaSeleccionada.duracionMinutos} min · Abona 100% en cancha`,
       };
 
       const actualizadas = [...reservas, nuevaReserva];
@@ -163,7 +174,7 @@ export default function TurneroPublicoPage() {
               {complejo}
             </span>
             <span className="text-[11px] text-emerald-300 font-medium">
-              Turnero Online 24/7
+              Fútbol & Pádel · Turnero 24/7
             </span>
           </div>
 
@@ -221,16 +232,42 @@ export default function TurneroPublicoPage() {
           </div>
         ) : (
           <form onSubmit={handleConfirmarReserva} className="space-y-8">
+            {/* PASO 1: FILTRO DEPORTE Y ELEGIR CANCHA */}
             <section className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-800">
-                  1. Elegí tu cancha
+                  1. Elegí deporte y cancha
                 </h2>
-                <span className="text-xs text-slate-500 font-medium">Bloques de 60 min</span>
+
+                <div className="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl">
+                  {(['Todos', 'Fútbol', 'Pádel'] as const).map((dep) => (
+                    <button
+                      type="button"
+                      key={dep}
+                      onClick={() => {
+                        setFiltroDeporte(dep);
+                        const primera = canchas.find((c) =>
+                          dep === 'Todos' ? true : c.deporte === dep
+                        );
+                        if (primera) {
+                          setCanchaSeleccionada(primera);
+                          setHoraSeleccionada('');
+                        }
+                      }}
+                      className={`px-3 py-1 rounded-lg text-xs font-extrabold transition ${
+                        filtroDeporte === dep
+                          ? 'bg-emerald-600 text-white shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {dep === 'Fútbol' ? '⚽ Fútbol' : dep === 'Pádel' ? '🎾 Pádel' : 'Todas'}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="grid sm:grid-cols-3 gap-3">
-                {canchas.map((c) => {
+              <div className="grid sm:grid-cols-2 gap-3">
+                {canchasFiltradas.map((c) => {
                   const activa = c.id === canchaSeleccionada.id;
                   return (
                     <button
@@ -249,9 +286,11 @@ export default function TurneroPublicoPage() {
                       <div className="flex items-center justify-between">
                         <span className="font-extrabold text-sm text-slate-900">{c.nombre}</span>
                         <span
-                          className="w-2.5 h-2.5 rounded-full"
+                          className="text-[10px] font-black px-2 py-0.5 rounded-full text-white"
                           style={{ backgroundColor: c.color }}
-                        />
+                        >
+                          {c.duracionMinutos} min
+                        </span>
                       </div>
                       <p className="text-xs text-slate-500 mt-1 line-clamp-1">{c.superficie}</p>
                       <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
@@ -268,10 +307,11 @@ export default function TurneroPublicoPage() {
               </div>
             </section>
 
+            {/* PASO 2: FECHA Y HORARIO */}
             <section className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-800">
-                  2. Fecha y Horario Disponible
+                  2. Fecha y Horario ({canchaSeleccionada.duracionMinutos} min)
                 </h2>
 
                 <div className="flex items-center gap-2">
@@ -354,6 +394,7 @@ export default function TurneroPublicoPage() {
               </div>
             </section>
 
+            {/* PASO 3: DATOS Y CONFIRMACIÓN */}
             {horaSeleccionada && (
               <section className="bg-white border border-slate-200 rounded-3xl p-6 space-y-5 shadow-md">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-800">
@@ -363,14 +404,20 @@ export default function TurneroPublicoPage() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Nombre del Capitán o Equipo *
+                      {canchaSeleccionada.deporte === 'Pádel'
+                        ? 'Jugadores / Pareja *'
+                        : 'Nombre del Capitán o Equipo *'}
                     </label>
                     <input
                       type="text"
                       required
                       value={nombreJugador}
                       onChange={(e) => setNombreJugador(e.target.value)}
-                      placeholder="Ej: Juan Pérez (Los Galácticos)"
+                      placeholder={
+                        canchaSeleccionada.deporte === 'Pádel'
+                          ? 'Ej: Martín / Lucas (Dobles)'
+                          : 'Ej: Juan Pérez (Los Galácticos)'
+                      }
                       className="w-full bg-slate-50 border border-slate-300 focus:border-emerald-600 focus:bg-white rounded-xl px-4 py-3 text-sm text-slate-900 outline-none"
                     />
                   </div>

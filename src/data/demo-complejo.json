@@ -7,13 +7,18 @@
     "14:00", "15:00", "16:00", "17:00", "18:00",
     "19:00", "20:00", "21:00", "22:00", "23:00"
   ],
+  "horariosPadel": [
+    "14:00", "15:30", "17:00", "18:30", "20:00", "21:30", "23:00"
+  ],
   "canchas": [
     {
       "id": "cancha-1",
       "nombre": "Cancha 1 · Fútbol 5",
+      "deporte": "Fútbol",
       "tipo": "Fútbol 5",
       "superficie": "Césped sintético profesional + LED",
       "capacidad": 10,
+      "duracionMinutos": 60,
       "precioDia": 24000,
       "precioNoche": 28000,
       "color": "#10b981"
@@ -21,9 +26,11 @@
     {
       "id": "cancha-2",
       "nombre": "Cancha 2 · F5 Techada",
+      "deporte": "Fútbol",
       "tipo": "Fútbol 5 Techada",
       "superficie": "Sintético caucho · No suspende por lluvia",
       "capacidad": 10,
+      "duracionMinutos": 60,
       "precioDia": 26000,
       "precioNoche": 30000,
       "color": "#f59e0b"
@@ -31,12 +38,26 @@
     {
       "id": "cancha-3",
       "nombre": "Cancha 3 · Fútbol 7",
+      "deporte": "Fútbol",
       "tipo": "Fútbol 7",
       "superficie": "Medidas reglamentarias + Arcos pro",
       "capacidad": 14,
+      "duracionMinutos": 60,
       "precioDia": 34000,
       "precioNoche": 38000,
       "color": "#3b82f6"
+    },
+    {
+      "id": "cancha-4",
+      "nombre": "Cancha Pádel · Blindex",
+      "deporte": "Pádel",
+      "tipo": "Pádel Blindex",
+      "superficie": "Sintético azul panorámico · Turno 90 min",
+      "capacidad": 4,
+      "duracionMinutos": 90,
+      "precioDia": 18000,
+      "precioNoche": 22000,
+      "color": "#8b5cf6"
     }
   ],
   "cantina": [
@@ -44,14 +65,15 @@
     { "id": "cant-2", "nombre": "Gaseosa Cola 2.25L", "categoria": "Bebidas", "precio": 4200 },
     { "id": "cant-3", "nombre": "Agua Mineral 2L", "categoria": "Bebidas", "precio": 2500 },
     { "id": "cant-4", "nombre": "Bebida Isotónica 500ml", "categoria": "Bebidas", "precio": 2200 },
-    { "id": "cant-5", "nombre": "Alquiler Pelota Pro", "categoria": "Equipamiento", "precio": 3000 },
-    { "id": "cant-6", "nombre": "Juego de Pecheras (x10)", "categoria": "Equipamiento", "precio": 2500 },
-    { "id": "cant-7", "nombre": "Bolsa de Hielo + Conservadora", "categoria": "Tercer Tiempo", "precio": 3500 }
+    { "id": "cant-5", "nombre": "Alquiler Paleta Pádel", "categoria": "Equipamiento", "precio": 3500 },
+    { "id": "cant-6", "nombre": "Tubo Pelotas Pádel x3", "categoria": "Equipamiento", "precio": 11000 },
+    { "id": "cant-7", "nombre": "Alquiler Pelota Fútbol Pro", "categoria": "Equipamiento", "precio": 3000 },
+    { "id": "cant-8", "nombre": "Bolsa de Hielo + Conservadora", "categoria": "Tercer Tiempo", "precio": 3500 }
   ],
   "clientes": [
     { "id": "cli-1", "nombre": "Martín Benítez (Los Pibes FC)", "telefono": "3755612345", "partidosJugados": 18, "puntos": 180, "esAbonadoFijo": true },
     { "id": "cli-2", "nombre": "Lucas Da Silva (Deportivo Norte)", "telefono": "3755498877", "partidosJugados": 9, "puntos": 90, "esAbonadoFijo": true },
-    { "id": "cli-3", "nombre": "Federico Ríos", "telefono": "3755521100", "partidosJugados": 4, "puntos": 40, "esAbonadoFijo": false },
+    { "id": "cli-3", "nombre": "Sofía Krawczyk / Valentina (Pádel)", "telefono": "3755521100", "partidosJugados": 6, "puntos": 60, "esAbonadoFijo": true },
     { "id": "cli-4", "nombre": "Gonzalo Pereyra (La Banda del Jueves)", "telefono": "3755674432", "partidosJugados": 12, "puntos": 120, "esAbonadoFijo": true }
   ]
 }

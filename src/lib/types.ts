@@ -1,11 +1,13 @@
 export interface Cancha {
   id: string;
   nombre: string;
-  tipo: 'Fútbol 5' | 'Fútbol 5 Techada' | 'Fútbol 7';
+  deporte: 'Fútbol' | 'Pádel';
+  tipo: 'Fútbol 5' | 'Fútbol 5 Techada' | 'Fútbol 7' | 'Pádel Blindex';
   superficie: string;
   capacidad: number;
+  duracionMinutos: 60 | 90;
   precioDia: number;
-  precioNoche: number; // A partir de las 19:00
+  precioNoche: number;
   color: string;
 }
 
@@ -27,8 +29,8 @@ export interface ReservaCancha {
   id: string;
   canchaId: string;
   canchaNombre: string;
-  fecha: string; // YYYY-MM-DD
-  hora: string; // HH:00
+  fecha: string;
+  hora: string;
   clienteNombre: string;
   clienteTelefono: string;
   tipoReserva: 'puntual' | 'fijo';

@@ -2,8 +2,8 @@ import demoData from '@/data/demo-complejo.json';
 import { Cancha, ClienteCapitan, ItemCantina, ReservaCancha } from './types';
 
 const STORAGE_KEYS = {
-  RESERVAS: 'kravn_canchas_reservas_v1',
-  CLIENTES: 'kravn_canchas_clientes_v1',
+  RESERVAS: 'kravn_canchas_reservas_v2',
+  CLIENTES: 'kravn_canchas_clientes_v2',
   NOMBRE: 'kravn_canchas_nombre_v1',
 };
 
@@ -24,7 +24,10 @@ export function getCantina(): ItemCantina[] {
   return demoData.cantina as ItemCantina[];
 }
 
-export function getHorarios(): string[] {
+export function getHorarios(cancha?: Cancha): string[] {
+  if (cancha && cancha.deporte === 'Pádel') {
+    return demoData.horariosPadel;
+  }
   return demoData.horariosDisponibles;
 }
 
@@ -67,7 +70,7 @@ function generarReservasIniciales(): ReservaCancha[] {
       senaAbonada: 0,
       consumos: [
         { itemId: 'cant-1', nombre: 'Pack Cerveza x6 (1L)', cantidad: 1, precioUnitario: 16500 },
-        { itemId: 'cant-7', nombre: 'Bolsa de Hielo + Conservadora', cantidad: 1, precioUnitario: 3500 },
+        { itemId: 'cant-8', nombre: 'Bolsa de Hielo + Conservadora', cantidad: 1, precioUnitario: 3500 },
       ],
       notas: 'Turno fijo semanal · Paga total en cancha',
     },
@@ -98,7 +101,24 @@ function generarReservasIniciales(): ReservaCancha[] {
       estado: 'senada',
       precioCancha: 38000,
       senaAbonada: 11400,
-      consumos: [{ itemId: 'cant-5', nombre: 'Alquiler Pelota Pro', cantidad: 1, precioUnitario: 3000 }],
+      consumos: [{ itemId: 'cant-7', nombre: 'Alquiler Pelota Fútbol Pro', cantidad: 1, precioUnitario: 3000 }],
+    },
+    {
+      id: 'res-demo-padel-1',
+      canchaId: 'cancha-4',
+      canchaNombre: 'Cancha Pádel · Blindex',
+      fecha: hoy,
+      hora: '20:00',
+      clienteNombre: 'Sofía / Valentina (Pádel Dobles)',
+      clienteTelefono: '3755521100',
+      tipoReserva: 'fijo',
+      estado: 'senada',
+      precioCancha: 22000,
+      senaAbonada: 6600,
+      consumos: [
+        { itemId: 'cant-5', nombre: 'Alquiler Paleta Pádel', cantidad: 2, precioUnitario: 3500 },
+      ],
+      notas: 'Turno Pádel 90 min · 2 paletas alquiladas',
     },
     {
       id: 'res-demo-5',

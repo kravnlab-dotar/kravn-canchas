@@ -34,7 +34,10 @@ import { ClienteCapitan, ReservaCancha } from '@/lib/types';
 export default function PanelAdminCanchas() {
   const canchas = getCanchas();
   const catalogoCantina = getCantina();
-  const horarios = getHorarios();
+  const horarios = [
+    '14:00', '15:00', '15:30', '16:00', '17:00', '18:00',
+    '18:30', '19:00', '20:00', '21:00', '21:30', '22:00', '23:00',
+  ];
 
   const [complejo, setComplejo] = useState('Complejo Deportivo Oberá');
   const [tab, setTab] = useState<'agenda' | 'clientes' | 'cantina'>('agenda');
@@ -661,36 +664,6 @@ export default function PanelAdminCanchas() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Cancha</label>
-                <select
-                  value={nuevoCanchaId}
-                  onChange={(e) => setNuevoCanchaId(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900"
-                >
-                  {canchas.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.nombre}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Horario</label>
-                <select
-                  value={nuevoHora}
-                  onChange={(e) => setNuevoHora(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900"
-                >
-                  {horarios.map((h) => (
-                    <option key={h} value={h}>
-                      {h} hs
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Capitán / Equipo *</label>
