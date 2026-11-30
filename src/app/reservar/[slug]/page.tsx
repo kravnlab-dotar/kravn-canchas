@@ -147,12 +147,12 @@ export default function TurneroPublicoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 pb-16">
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
+      <header className="sticky top-0 z-40 bg-emerald-950 text-white shadow-md">
         <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white transition"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 hover:text-white transition"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Inicio Demo</span>
@@ -162,14 +162,14 @@ export default function TurneroPublicoPage() {
             <span className="font-black text-base text-white block leading-none">
               {complejo}
             </span>
-            <span className="text-[11px] text-emerald-400 font-medium">
+            <span className="text-[11px] text-emerald-300 font-medium">
               Turnero Online 24/7
             </span>
           </div>
 
           <Link
             href={`/panel?complejo=${encodeURIComponent(complejo)}`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30 hover:bg-amber-400/25 transition"
+            className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-800/80 text-emerald-100 border border-emerald-700 hover:bg-emerald-700 transition"
           >
             <LayoutDashboard className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Ver Panel Dueño</span>
@@ -179,41 +179,41 @@ export default function TurneroPublicoPage() {
 
       <main className="max-w-3xl mx-auto px-4 pt-8">
         {reservaConfirmada ? (
-          <div className="space-y-6 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div className="space-y-6 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-lg">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                  <CheckCircle2 className="w-4 h-4" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 uppercase tracking-wider">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   Turno Confirmado
                 </span>
-                <h1 className="text-2xl sm:text-3xl font-black text-white mt-1">
+                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                   ¡Cancha reservada, {reservaConfirmada.clienteNombre}!
                 </h1>
               </div>
 
-              <div className="px-3.5 py-2 rounded-xl bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold flex items-center gap-1.5">
-                <Trophy className="w-4 h-4" />
+              <div className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold flex items-center gap-1.5">
+                <Trophy className="w-4 h-4 text-emerald-600" />
                 <span>+10 Puntos sumados</span>
               </div>
             </div>
 
             <TicketCanchaCanvas complejo={complejo} reserva={reservaConfirmada} />
 
-            <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-between items-center border-t border-slate-800">
+            <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-between items-center border-t border-slate-200">
               <button
                 type="button"
                 onClick={() => {
                   setReservaConfirmada(null);
                   setHoraSeleccionada('');
                 }}
-                className="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-white transition"
+                className="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
               >
                 + Reservar otro turno
               </button>
 
               <Link
                 href={`/panel?complejo=${encodeURIComponent(complejo)}`}
-                className="w-full sm:w-auto text-center px-5 py-3 rounded-xl text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition"
+                className="w-full sm:w-auto text-center px-5 py-3 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm"
               >
                 Ver cómo impactó en el Panel del Dueño →
               </Link>
@@ -223,10 +223,10 @@ export default function TurneroPublicoPage() {
           <form onSubmit={handleConfirmarReserva} className="space-y-8">
             <section className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-400">
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-800">
                   1. Elegí tu cancha
                 </h2>
-                <span className="text-xs text-slate-400">Bloques de 60 min</span>
+                <span className="text-xs text-slate-500 font-medium">Bloques de 60 min</span>
               </div>
 
               <div className="grid sm:grid-cols-3 gap-3">
@@ -242,23 +242,23 @@ export default function TurneroPublicoPage() {
                       }}
                       className={`text-left p-4 rounded-2xl border transition ${
                         activa
-                          ? 'bg-emerald-500/15 border-emerald-400 shadow-lg shadow-emerald-500/10'
-                          : 'bg-slate-900 border-slate-800 hover:border-slate-700'
+                          ? 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-600/20 shadow-sm'
+                          : 'bg-white border-slate-200 hover:border-emerald-400'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-extrabold text-sm text-white">{c.nombre}</span>
+                        <span className="font-extrabold text-sm text-slate-900">{c.nombre}</span>
                         <span
                           className="w-2.5 h-2.5 rounded-full"
                           style={{ backgroundColor: c.color }}
                         />
                       </div>
-                      <p className="text-xs text-slate-400 mt-1 line-clamp-1">{c.superficie}</p>
-                      <div className="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-                        <span className="text-slate-400 flex items-center gap-1">
+                      <p className="text-xs text-slate-500 mt-1 line-clamp-1">{c.superficie}</p>
+                      <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span className="text-slate-500 flex items-center gap-1">
                           <Users className="w-3.5 h-3.5" /> {c.capacidad} jug.
                         </span>
-                        <span className="font-bold text-emerald-400">
+                        <span className="font-extrabold text-emerald-700">
                           ${c.precioNoche.toLocaleString('es-AR')}
                         </span>
                       </div>
@@ -270,12 +270,12 @@ export default function TurneroPublicoPage() {
 
             <section className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-400">
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-800">
                   2. Fecha y Horario Disponible
                 </h2>
 
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-slate-400" />
+                  <Calendar className="w-4 h-4 text-slate-500" />
                   <input
                     type="date"
                     value={fecha}
@@ -284,7 +284,7 @@ export default function TurneroPublicoPage() {
                       setFecha(e.target.value);
                       setHoraSeleccionada('');
                     }}
-                    className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white outline-none"
+                    className="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-slate-900 outline-none"
                   />
                 </div>
               </div>
@@ -300,12 +300,12 @@ export default function TurneroPublicoPage() {
                     }}
                     className={`py-2.5 px-2 rounded-xl border text-center transition ${
                       fecha === f.iso
-                        ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-black'
-                        : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
+                        ? 'bg-emerald-600 text-white border-emerald-600 font-black shadow-sm'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400'
                     }`}
                   >
                     <span className="block text-xs">{f.etiqueta}</span>
-                    <span className="block text-[11px] opacity-80">{f.sub}</span>
+                    <span className="block text-[11px] opacity-85">{f.sub}</span>
                   </button>
                 ))}
               </div>
@@ -325,10 +325,10 @@ export default function TurneroPublicoPage() {
                       onClick={() => setHoraSeleccionada(h)}
                       className={`p-3 rounded-xl border text-center transition ${
                         ocupado
-                          ? 'bg-slate-900/40 border-slate-800/60 text-slate-600 cursor-not-allowed line-through'
+                          ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed line-through'
                           : seleccionado
-                          ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-black shadow-lg shadow-emerald-500/20'
-                          : 'bg-slate-900 border-slate-800 hover:border-emerald-500/50 text-white'
+                          ? 'bg-emerald-600 text-white border-emerald-600 font-black shadow-md shadow-emerald-600/20'
+                          : 'bg-white border-slate-200 hover:border-emerald-500 text-slate-900 shadow-2xs'
                       }`}
                     >
                       <div className="flex items-center justify-center gap-1 text-sm font-extrabold">
@@ -338,10 +338,10 @@ export default function TurneroPublicoPage() {
                       <span
                         className={`block text-[11px] mt-0.5 ${
                           ocupado
-                            ? 'text-rose-400/70 no-underline'
+                            ? 'text-rose-500 no-underline font-medium'
                             : seleccionado
-                            ? 'text-slate-900 font-bold'
-                            : 'text-slate-400'
+                            ? 'text-emerald-100 font-bold'
+                            : 'text-slate-500'
                         }`}
                       >
                         {ocupado
@@ -355,14 +355,14 @@ export default function TurneroPublicoPage() {
             </section>
 
             {horaSeleccionada && (
-              <section className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-5 shadow-xl">
-                <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-400">
+              <section className="bg-white border border-slate-200 rounded-3xl p-6 space-y-5 shadow-md">
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-800">
                   3. Tus datos y confirmación
                 </h2>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-400 mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
                       Nombre del Capitán o Equipo *
                     </label>
                     <input
@@ -371,12 +371,12 @@ export default function TurneroPublicoPage() {
                       value={nombreJugador}
                       onChange={(e) => setNombreJugador(e.target.value)}
                       placeholder="Ej: Juan Pérez (Los Galácticos)"
-                      className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-4 py-3 text-sm text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-300 focus:border-emerald-600 focus:bg-white rounded-xl px-4 py-3 text-sm text-slate-900 outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-400 mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
                       WhatsApp de contacto *
                     </label>
                     <input
@@ -385,7 +385,7 @@ export default function TurneroPublicoPage() {
                       value={telefonoJugador}
                       onChange={(e) => setTelefonoJugador(e.target.value)}
                       placeholder="Ej: 3755 612345"
-                      className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-4 py-3 text-sm text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-300 focus:border-emerald-600 focus:bg-white rounded-xl px-4 py-3 text-sm text-slate-900 outline-none"
                     />
                   </div>
                 </div>
@@ -396,19 +396,19 @@ export default function TurneroPublicoPage() {
                     onClick={() => setModalidadPago('sena')}
                     className={`p-4 rounded-2xl border text-left transition ${
                       modalidadPago === 'sena'
-                        ? 'bg-emerald-500/15 border-emerald-400'
-                        : 'bg-slate-950 border-slate-800'
+                        ? 'bg-emerald-50 border-emerald-600 ring-1 ring-emerald-600'
+                        : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-emerald-400 flex items-center gap-1">
+                      <span className="text-xs font-black text-emerald-700 flex items-center gap-1">
                         <Zap className="w-3.5 h-3.5" /> CONGELAR CON SEÑA (30%)
                       </span>
-                      <span className="font-black text-sm text-white">
+                      <span className="font-black text-sm text-slate-900">
                         ${montoSena.toLocaleString('es-AR')}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-1">
+                    <p className="text-xs text-slate-600 mt-1">
                       Confirmación prioritaria con Mercado Pago. Pagás el resto ($
                       {(tarifaActual - montoSena).toLocaleString('es-AR')}) en cancha.
                     </p>
@@ -419,17 +419,17 @@ export default function TurneroPublicoPage() {
                     onClick={() => setModalidadPago('libre')}
                     className={`p-4 rounded-2xl border text-left transition ${
                       modalidadPago === 'libre'
-                        ? 'bg-amber-400/15 border-amber-400'
-                        : 'bg-slate-950 border-slate-800'
+                        ? 'bg-amber-50 border-amber-500 ring-1 ring-amber-500'
+                        : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-amber-400 flex items-center gap-1">
+                      <span className="text-xs font-black text-amber-800 flex items-center gap-1">
                         <ShieldCheck className="w-3.5 h-3.5" /> RESERVA SIN SEÑA
                       </span>
-                      <span className="font-black text-sm text-white">$0 hoy</span>
+                      <span className="font-black text-sm text-slate-900">$0 hoy</span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-1">
+                    <p className="text-xs text-slate-600 mt-1">
                       Abonás el total de ${tarifaActual.toLocaleString('es-AR')} al llegar al predio.
                     </p>
                   </button>
@@ -438,7 +438,7 @@ export default function TurneroPublicoPage() {
                 <button
                   type="submit"
                   disabled={procesandoPago}
-                  className="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-black text-base transition shadow-lg shadow-emerald-500/20"
+                  className="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-black text-base transition shadow-lg shadow-emerald-600/20"
                 >
                   {procesandoPago
                     ? 'Procesando confirmación...'

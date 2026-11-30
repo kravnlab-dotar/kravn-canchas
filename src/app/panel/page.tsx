@@ -169,13 +169,14 @@ export default function PanelAdminCanchas() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 pb-20">
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
+      {/* Header Verde Cancha Oscuro para contraste institucional */}
+      <header className="sticky top-0 z-40 bg-emerald-950 text-white shadow-md">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white transition"
+              className="p-2 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-emerald-200 hover:text-white transition"
               title="Volver al inicio"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -184,7 +185,7 @@ export default function PanelAdminCanchas() {
               <h1 className="font-black text-base sm:text-lg text-white leading-none">
                 {complejo}
               </h1>
-              <span className="text-[11px] text-amber-400 font-semibold">
+              <span className="text-[11px] text-emerald-300 font-semibold">
                 Panel de Administración · Kravn Canchas
               </span>
             </div>
@@ -193,7 +194,7 @@ export default function PanelAdminCanchas() {
           <div className="flex items-center gap-2">
             <Link
               href={`/reservar/demo?complejo=${encodeURIComponent(complejo)}`}
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-emerald-900/90 text-emerald-100 border border-emerald-700 hover:bg-emerald-800 transition"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Ver Turnero Público</span>
@@ -202,7 +203,7 @@ export default function PanelAdminCanchas() {
             <button
               type="button"
               onClick={() => setModalNuevoAbierto(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm"
             >
               <Plus className="w-4 h-4" />
               <span>Nuevo Turno / Fijo</span>
@@ -212,48 +213,50 @@ export default function PanelAdminCanchas() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+        {/* KPIs del Día */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
-            <span className="text-xs text-slate-400 font-medium">Turnos Activos Hoy</span>
-            <p className="text-2xl font-black text-white mt-1">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <span className="text-xs text-slate-500 font-semibold">Turnos Activos Hoy</span>
+            <p className="text-2xl font-black text-slate-900 mt-1">
               {reservasDelDia.length}{' '}
-              <span className="text-xs font-normal text-slate-500">
+              <span className="text-xs font-normal text-slate-400">
                 / {canchas.length * horarios.length} bloques
               </span>
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
-            <span className="text-xs text-slate-400 font-medium">Alquiler Canchas (Día)</span>
-            <p className="text-2xl font-black text-emerald-400 mt-1">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <span className="text-xs text-slate-500 font-semibold">Alquiler Canchas (Día)</span>
+            <p className="text-2xl font-black text-emerald-700 mt-1">
               ${ingresosCanchaDia.toLocaleString('es-AR')}
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
-            <span className="text-xs text-slate-400 font-medium">Cantina y Bebidas (Día)</span>
-            <p className="text-2xl font-black text-amber-400 mt-1">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <span className="text-xs text-slate-500 font-semibold">Cantina y Bebidas (Día)</span>
+            <p className="text-2xl font-black text-amber-600 mt-1">
               ${ingresosCantinaDia.toLocaleString('es-AR')}
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
-            <span className="text-xs text-slate-400 font-medium">Señas Mercado Pago</span>
-            <p className="text-2xl font-black text-sky-400 mt-1">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <span className="text-xs text-slate-500 font-semibold">Señas Mercado Pago</span>
+            <p className="text-2xl font-black text-sky-700 mt-1">
               ${senasCobradasDia.toLocaleString('es-AR')}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        {/* Pestañas y Filtro de Fecha */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setTab('agenda')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition ${
                 tab === 'agenda'
-                  ? 'bg-emerald-500 text-slate-950'
-                  : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
               <Calendar className="w-4 h-4" />
@@ -265,8 +268,8 @@ export default function PanelAdminCanchas() {
               onClick={() => setTab('clientes')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition ${
                 tab === 'clientes'
-                  ? 'bg-emerald-500 text-slate-950'
-                  : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
               <Trophy className="w-4 h-4" />
@@ -278,8 +281,8 @@ export default function PanelAdminCanchas() {
               onClick={() => setTab('cantina')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition ${
                 tab === 'cantina'
-                  ? 'bg-emerald-500 text-slate-950'
-                  : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
               <Beer className="w-4 h-4" />
@@ -292,10 +295,10 @@ export default function PanelAdminCanchas() {
               <button
                 type="button"
                 onClick={() => setFechaActiva(hoyISO)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
                   fechaActiva === hoyISO
-                    ? 'bg-slate-700 text-white'
-                    : 'bg-slate-900 text-slate-400'
+                    ? 'bg-emerald-950 text-white border-emerald-950'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
               >
                 Hoy
@@ -303,10 +306,10 @@ export default function PanelAdminCanchas() {
               <button
                 type="button"
                 onClick={() => setFechaActiva(mananaISO)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
                   fechaActiva === mananaISO
-                    ? 'bg-slate-700 text-white'
-                    : 'bg-slate-900 text-slate-400'
+                    ? 'bg-emerald-950 text-white border-emerald-950'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
               >
                 Mañana
@@ -315,20 +318,21 @@ export default function PanelAdminCanchas() {
                 type="date"
                 value={fechaActiva}
                 onChange={(e) => setFechaActiva(e.target.value)}
-                className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white outline-none"
+                className="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 outline-none"
               />
             </div>
           )}
         </div>
 
+        {/* TAB 1: GRILLA DE CANCHAS */}
         {tab === 'agenda' && (
-          <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full text-left border-collapse min-w-[720px]">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-900">
-                  <th className="p-3.5 text-xs font-extrabold text-slate-400 w-24">Hora</th>
+                <tr className="border-b border-slate-200 bg-emerald-50/70">
+                  <th className="p-3.5 text-xs font-extrabold text-emerald-950 w-24">Hora</th>
                   {canchas.map((c) => (
-                    <th key={c.id} className="p-3.5 text-xs font-extrabold text-white">
+                    <th key={c.id} className="p-3.5 text-xs font-extrabold text-slate-900">
                       <div className="flex items-center gap-2">
                         <span
                           className="w-2.5 h-2.5 rounded-full"
@@ -340,10 +344,10 @@ export default function PanelAdminCanchas() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-slate-100">
                 {horarios.map((hora) => (
-                  <tr key={hora} className="hover:bg-slate-900/40">
-                    <td className="p-3 text-xs font-black text-slate-300 align-top">
+                  <tr key={hora} className="hover:bg-slate-50/80">
+                    <td className="p-3 text-xs font-black text-slate-700 align-top">
                       {hora} hs
                     </td>
 
@@ -362,7 +366,7 @@ export default function PanelAdminCanchas() {
                                 setNuevoHora(hora);
                                 setModalNuevoAbierto(true);
                               }}
-                              className="w-full py-3 px-3 rounded-xl border border-dashed border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-500/5 text-left text-xs text-slate-500 hover:text-emerald-400 transition flex items-center justify-between"
+                              className="w-full py-3 px-3 rounded-xl border border-dashed border-slate-300 hover:border-emerald-500 hover:bg-emerald-50/60 text-left text-xs text-slate-400 hover:text-emerald-700 transition flex items-center justify-between"
                             >
                               <span>Disponible</span>
                               <Plus className="w-3.5 h-3.5" />
@@ -381,36 +385,36 @@ export default function PanelAdminCanchas() {
                           <button
                             type="button"
                             onClick={() => setTurnoSeleccionado(reserva)}
-                            className={`w-full p-3 rounded-xl border text-left transition shadow-sm ${
+                            className={`w-full p-3 rounded-xl border text-left transition shadow-2xs ${
                               reserva.senaAbonada > 0
-                                ? 'bg-emerald-500/15 border-emerald-500/40 hover:border-emerald-400'
+                                ? 'bg-emerald-50 border-emerald-400 hover:border-emerald-600'
                                 : reserva.tipoReserva === 'fijo'
-                                ? 'bg-sky-500/15 border-sky-500/40 hover:border-sky-400'
-                                : 'bg-amber-400/15 border-amber-400/40 hover:border-amber-300'
+                                ? 'bg-sky-50 border-sky-300 hover:border-sky-500'
+                                : 'bg-amber-50 border-amber-300 hover:border-amber-500'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
-                              <span className="font-extrabold text-xs text-white truncate">
+                              <span className="font-extrabold text-xs text-slate-900 truncate">
                                 {reserva.clienteNombre}
                               </span>
                               {reserva.tipoReserva === 'fijo' && (
-                                <span className="shrink-0 text-[10px] font-black px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">
+                                <span className="shrink-0 text-[10px] font-black px-1.5 py-0.5 rounded bg-sky-200/80 text-sky-900">
                                   FIJO
                                 </span>
                               )}
                               {reserva.senaAbonada > 0 && (
-                                <span className="shrink-0 text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
+                                <span className="shrink-0 text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-200/80 text-emerald-900">
                                   ⚡ SEÑADO
                                 </span>
                               )}
                             </div>
 
-                            <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-300">
-                              <span>
+                            <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-600">
+                              <span className="font-semibold">
                                 Cancha: ${(reserva.precioCancha / 1000).toFixed(0)}k
                               </span>
                               {totalBebidas > 0 && (
-                                <span className="text-amber-300 font-bold flex items-center gap-1">
+                                <span className="text-amber-700 font-extrabold flex items-center gap-1">
                                   <Beer className="w-3 h-3" /> +$
                                   {totalBebidas.toLocaleString('es-AR')}
                                 </span>
@@ -427,41 +431,42 @@ export default function PanelAdminCanchas() {
           </div>
         )}
 
+        {/* TAB 2: CLIENTES Y CLUB DE PUNTOS */}
         {tab === 'clientes' && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 overflow-hidden">
-            <div className="p-4 border-b border-slate-800 flex items-center justify-between">
+          <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+            <div className="p-4 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between">
               <div>
-                <h2 className="font-bold text-base text-white">
+                <h2 className="font-extrabold text-base text-slate-900">
                   Capitanes y Programa de Puntos
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500">
                   Cada partido suma 10 puntos. Al llegar a 100 puntos pueden canjear una hora tarde o pack de bebidas.
                 </p>
               </div>
             </div>
 
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-slate-100">
               {clientes.map((c) => (
                 <div
                   key={c.id}
-                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-sm text-white">{c.nombre}</span>
+                      <span className="font-bold text-sm text-slate-900">{c.nombre}</span>
                       {c.esAbonadoFijo && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">
+                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">
                           Abonado Fijo
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-500">
                       Tel: {c.telefono} · {c.partidosJugados} partidos jugados
                     </span>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <div className="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-black">
+                    <div className="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black">
                       🏆 {c.puntos} pts
                     </div>
 
@@ -469,7 +474,7 @@ export default function PanelAdminCanchas() {
                       <button
                         type="button"
                         onClick={() => handleCanjearPuntos(c.id)}
-                        className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition"
+                        className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"
                       >
                         Canjear Premio (-100)
                       </button>
@@ -481,7 +486,7 @@ export default function PanelAdminCanchas() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-xl bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 transition"
+                      className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition"
                       title="Enviar WhatsApp"
                     >
                       <MessageCircle className="w-4 h-4" />
@@ -493,20 +498,21 @@ export default function PanelAdminCanchas() {
           </div>
         )}
 
+        {/* TAB 3: CATÁLOGO DE CANTINA */}
         {tab === 'cantina' && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {catalogoCantina.map((item) => (
               <div
                 key={item.id}
-                className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between"
+                className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-center justify-between"
               >
                 <div>
-                  <span className="text-[11px] font-bold uppercase text-amber-400">
+                  <span className="text-[11px] font-extrabold uppercase text-emerald-700">
                     {item.categoria}
                   </span>
-                  <h3 className="font-bold text-sm text-white mt-0.5">{item.nombre}</h3>
+                  <h3 className="font-bold text-sm text-slate-900 mt-0.5">{item.nombre}</h3>
                 </div>
-                <span className="font-black text-base text-emerald-400">
+                <span className="font-black text-base text-slate-900">
                   ${item.precio.toLocaleString('es-AR')}
                 </span>
               </div>
@@ -515,18 +521,19 @@ export default function PanelAdminCanchas() {
         )}
       </main>
 
+      {/* MODAL DETALLE DE TURNO + CANTINA + LIBERAR FECHA */}
       {turnoSeleccionado && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-xs font-bold text-emerald-400 uppercase">
+                <span className="text-xs font-extrabold text-emerald-700 uppercase">
                   {turnoSeleccionado.canchaNombre} · {turnoSeleccionado.hora} hs
                 </span>
-                <h2 className="text-xl font-black text-white mt-0.5">
+                <h2 className="text-xl font-black text-slate-900 mt-0.5">
                   {turnoSeleccionado.clienteNombre}
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500">
                   {turnoSeleccionado.notas || 'Reserva activa'}
                 </p>
               </div>
@@ -534,14 +541,14 @@ export default function PanelAdminCanchas() {
               <button
                 type="button"
                 onClick={() => setTurnoSeleccionado(null)}
-                className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                className="p-1.5 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-900"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
                 <Beer className="w-4 h-4" />
                 <span>Cargar Bebidas / Cantina al Turno</span>
               </label>
@@ -552,7 +559,7 @@ export default function PanelAdminCanchas() {
                     type="button"
                     key={item.id}
                     onClick={() => handleAgregarConsumo(item.id)}
-                    className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-slate-200 font-semibold transition"
+                    className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 border border-slate-200 font-semibold transition"
                   >
                     + {item.nombre} (${(item.precio / 1000).toFixed(1)}k)
                   </button>
@@ -560,8 +567,8 @@ export default function PanelAdminCanchas() {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-              <div className="flex justify-between text-slate-300">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+              <div className="flex justify-between text-slate-700">
                 <span>Alquiler Cancha</span>
                 <span className="font-bold">
                   ${turnoSeleccionado.precioCancha.toLocaleString('es-AR')}
@@ -569,7 +576,7 @@ export default function PanelAdminCanchas() {
               </div>
 
               {turnoSeleccionado.consumos.map((c) => (
-                <div key={c.itemId} className="flex justify-between text-amber-300">
+                <div key={c.itemId} className="flex justify-between text-amber-700">
                   <span>
                     {c.cantidad}x {c.nombre}
                   </span>
@@ -580,7 +587,7 @@ export default function PanelAdminCanchas() {
               ))}
 
               {turnoSeleccionado.senaAbonada > 0 && (
-                <div className="flex justify-between text-emerald-400">
+                <div className="flex justify-between text-emerald-700">
                   <span>Seña abonada (Mercado Pago)</span>
                   <span className="font-bold">
                     -${turnoSeleccionado.senaAbonada.toLocaleString('es-AR')}
@@ -588,9 +595,9 @@ export default function PanelAdminCanchas() {
                 </div>
               )}
 
-              <div className="pt-2 border-t border-slate-800 flex justify-between text-sm font-black text-white">
+              <div className="pt-2 border-t border-slate-200 flex justify-between text-sm font-black text-slate-900">
                 <span className="flex items-center gap-1">
-                  <DollarSign className="w-4 h-4 text-emerald-400" /> Saldo a cobrar en cancha
+                  <DollarSign className="w-4 h-4 text-emerald-600" /> Saldo a cobrar en cancha
                 </span>
                 <span>
                   $
@@ -615,7 +622,7 @@ export default function PanelAdminCanchas() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition"
+                className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Recordar por WhatsApp</span>
@@ -624,7 +631,7 @@ export default function PanelAdminCanchas() {
               <button
                 type="button"
                 onClick={() => handleLiberarTurno(turnoSeleccionado.id)}
-                className="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 font-bold text-xs transition"
+                className="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition"
                 title="Libera este horario para que vuelva a aparecer disponible en la web"
               >
                 <Unlock className="w-4 h-4" />
@@ -635,18 +642,19 @@ export default function PanelAdminCanchas() {
         </div>
       )}
 
+      {/* MODAL CARGA MANUAL / TURNO FIJO SEMANAL */}
       {modalNuevoAbierto && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleCrearTurnoManual}
-            className="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl"
+            className="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-black text-white">Cargar Reserva Manual</h2>
+              <h2 className="text-lg font-black text-slate-900">Cargar Reserva Manual</h2>
               <button
                 type="button"
                 onClick={() => setModalNuevoAbierto(false)}
-                className="p-1.5 rounded-lg bg-slate-800 text-slate-400"
+                className="p-1.5 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-900"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -654,11 +662,11 @@ export default function PanelAdminCanchas() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Cancha</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Cancha</label>
                 <select
                   value={nuevoCanchaId}
                   onChange={(e) => setNuevoCanchaId(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900"
                 >
                   {canchas.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -669,11 +677,11 @@ export default function PanelAdminCanchas() {
               </div>
 
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Horario</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Horario</label>
                 <select
                   value={nuevoHora}
                   onChange={(e) => setNuevoHora(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900"
                 >
                   {horarios.map((h) => (
                     <option key={h} value={h}>
@@ -685,47 +693,47 @@ export default function PanelAdminCanchas() {
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Capitán / Equipo *</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Capitán / Equipo *</label>
               <input
                 type="text"
                 required
                 value={nuevoCliente}
                 onChange={(e) => setNuevoCliente(e.target.value)}
                 placeholder="Ej: Los Amigos FC"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Teléfono WhatsApp</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Teléfono WhatsApp</label>
               <input
                 type="tel"
                 value={nuevoTelefono}
                 onChange={(e) => setNuevoTelefono(e.target.value)}
                 placeholder="3755..."
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-600"
               />
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/30 space-y-2.5">
-              <label className="flex items-center gap-2 text-xs font-bold text-sky-300 cursor-pointer">
+            <div className="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2.5">
+              <label className="flex items-center gap-2 text-xs font-bold text-sky-900 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={esTurnoFijo}
                   onChange={(e) => setEsTurnoFijo(e.target.checked)}
                   className="rounded"
                 />
-                <Repeat className="w-4 h-4" />
+                <Repeat className="w-4 h-4 text-sky-700" />
                 <span>Repetir todas las semanas (Turno Fijo)</span>
               </label>
 
               {esTurnoFijo && (
-                <div className="flex items-center justify-between text-xs text-slate-300 pt-1">
+                <div className="flex items-center justify-between text-xs text-slate-700 pt-1">
                   <span>Cantidad de semanas:</span>
                   <select
                     value={semanasFijo}
                     onChange={(e) => setSemanasFijo(Number(e.target.value))}
-                    className="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-white"
+                    className="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-slate-900"
                   >
                     <option value={4}>4 semanas (1 mes)</option>
                     <option value={8}>8 semanas (2 meses)</option>
@@ -737,7 +745,7 @@ export default function PanelAdminCanchas() {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm transition flex items-center justify-center gap-2 shadow-sm"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Guardar en Agenda</span>
