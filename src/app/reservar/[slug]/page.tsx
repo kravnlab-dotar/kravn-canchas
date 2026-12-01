@@ -161,6 +161,7 @@ export default function TurneroPublicoPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
       <header className="sticky top-0 z-40 bg-emerald-950 text-white shadow-md">
         <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+          <QrTurneroModal complejo="{complejo}"/>
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 hover:text-white transition"
