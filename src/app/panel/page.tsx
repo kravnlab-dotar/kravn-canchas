@@ -177,7 +177,6 @@ export default function PanelAdminCanchas() {
       {/* Header Verde Cancha Oscuro para contraste institucional */}
       <header className="sticky top-0 z-40 bg-emerald-950 text-white shadow-md">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          <QrTurneroModal complejo="{complejo}"/>
           <div className="flex items-center gap-3">
             <Link
               href="/"
@@ -196,8 +195,8 @@ export default function PanelAdminCanchas() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Botón principal para que el dueño mande el link por WhatsApp */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Botón directo para compartir o copiar el link del turnero */}
             <button
               type="button"
               onClick={() => {
@@ -216,7 +215,7 @@ export default function PanelAdminCanchas() {
                   setTimeout(() => setLinkCopiado(false), 2200);
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-emerald-900/90 text-emerald-100 border border-emerald-700 hover:bg-emerald-800 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-emerald-800 text-emerald-100 border border-emerald-600 hover:bg-emerald-700 transition"
               title="Copiar o compartir el enlace del turnero por WhatsApp"
             >
               {linkCopiado ? (
@@ -227,24 +226,24 @@ export default function PanelAdminCanchas() {
               ) : (
                 <>
                   <Share2 className="w-3.5 h-3.5 text-emerald-300" />
-                  <span className="hidden sm:inline">Compartir Link</span>
+                  <span>Compartir Link</span>
                 </>
               )}
             </button>
 
-            {/* Descarga directa del PNG del QR para imprimir cartel de mostrador */}
+            {/* Descarga directa del QR grande (800x800) para imprimir cartel de mostrador */}
             <a
-              href={`https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=16&color=022c22&bgcolor=ffffff&data=${encodeURIComponent(
+              href={`https://api.qrserver.com/v1/create-qr-code/?size=800x800&margin=20&color=022c22&bgcolor=ffffff&data=${encodeURIComponent(
                 `https://canchas.kravn.ar/reservar/demo?complejo=${encodeURIComponent(complejo)}`
               )}`}
               download={`QR-Mostrador-${complejo.replace(/\s+/g, '-')}.png`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition"
-              title="Descargar imagen QR para imprimir cartel en la cantina"
+              title="Descargar imagen QR grande para imprimir cartel en la cantina"
             >
               <QrCode className="w-3.5 h-3.5 text-emerald-300" />
-              <span className="hidden md:inline">QR Mostrador</span>
+              <span>QR Mostrador</span>
             </a>
 
             <Link
@@ -252,7 +251,7 @@ export default function PanelAdminCanchas() {
               className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden lg:inline">Ver Turnero</span>
+              <span className="hidden md:inline">Ver Turnero</span>
             </Link>
 
             <button
