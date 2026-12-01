@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   Repeat,
   X,
-  DollarSign,
+  DollarSign, Share2, Check, QrCode
 } from 'lucide-react';
 import {
   getCanchas,
@@ -46,6 +46,7 @@ export default function PanelAdminCanchas() {
   const [mananaISO, setMananaISO] = useState<string>('');
   const [reservas, setReservas] = useState<ReservaCancha[]>([]);
   const [clientes, setClientes] = useState<ClienteCapitan[]>([]);
+  const [linkCopiado, setLinkCopiado] = useState(false);
 
   const [turnoSeleccionado, setTurnoSeleccionado] = useState<ReservaCancha | null>(null);
 
@@ -196,12 +197,62 @@ export default function PanelAdminCanchas() {
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Botón principal para que el dueño mande el link por WhatsApp */}
+            <button
+              type="button"
+              onClick={() => {
+                const urlTurnero = `https://canchas.kravn.ar/reservar/demo?complejo=${encodeURIComponent(
+                  complejo
+                )}`;
+                if (navigator.share) {
+                  navigator.share({
+                    title: `Reservas Online · ${complejo}`,
+                    text: `Reservá tu cancha online en ${complejo}:`,
+                    url: urlTurnero,
+                  });
+                } else {
+                  navigator.clipboard.writeText(urlTurnero);
+                  setLinkCopiado(true);
+                  setTimeout(() => setLinkCopiado(false), 2200);
+                }
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-emerald-900/90 text-emerald-100 border border-emerald-700 hover:bg-emerald-800 transition"
+              title="Copiar o compartir el enlace del turnero por WhatsApp"
+            >
+              {linkCopiado ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-300" />
+                  <span>¡Link copiado!</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5 text-emerald-300" />
+                  <span className="hidden sm:inline">Compartir Link</span>
+                </>
+              )}
+            </button>
+
+            {/* Descarga directa del PNG del QR para imprimir cartel de mostrador */}
+            <a
+              href={`https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=16&color=022c22&bgcolor=ffffff&data=${encodeURIComponent(
+                `https://canchas.kravn.ar/reservar/demo?complejo=${encodeURIComponent(complejo)}`
+              )}`}
+              download={`QR-Mostrador-${complejo.replace(/\s+/g, '-')}.png`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition"
+              title="Descargar imagen QR para imprimir cartel en la cantina"
+            >
+              <QrCode className="w-3.5 h-3.5 text-emerald-300" />
+              <span className="hidden md:inline">QR Mostrador</span>
+            </a>
+
             <Link
               href={`/reservar/demo?complejo=${encodeURIComponent(complejo)}`}
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-emerald-900/90 text-emerald-100 border border-emerald-700 hover:bg-emerald-800 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Ver Turnero Público</span>
+              <span className="hidden lg:inline">Ver Turnero</span>
             </Link>
 
             <button
@@ -210,7 +261,7 @@ export default function PanelAdminCanchas() {
               className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm"
             >
               <Plus className="w-4 h-4" />
-              <span>Nuevo Turno / Fijo</span>
+              <span>Nuevo Turno</span>
             </button>
           </div>
         </div>
